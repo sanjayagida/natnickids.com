@@ -1,0 +1,9 @@
+.env
+.vscode/sftp.json
+public/app/config.php
+public/app/config.local.php
+public/uploads/*
+!public/uploads/.htaccess
+public/storage/logs/*
+!public/storage/logs/.htaccess
+*.log

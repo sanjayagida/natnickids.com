@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Force HTTPS on live domains when behind proxy or Apache SSL
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^(?:natnickids\.com|www\.natnickids\.com|natnickids\.medialpartner\.com)$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Allow direct access to existing files (assets, uploads, admin PHP files)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else through front controller
+RewriteRule ^ index.php [L]
