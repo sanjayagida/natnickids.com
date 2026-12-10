@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 function migrate(PDO $pdo): void
 {
@@ -32,6 +32,10 @@ function migrate(PDO $pdo): void
             }
             seed_initial($pdo);
             $pdo->exec("INSERT INTO settings (k, v) VALUES ('schema_version', '1') ON DUPLICATE KEY UPDATE v = '1'");
+        }
+        if ($v < 2) {
+            backfill_local_seed_images($pdo);
+            $pdo->exec("INSERT INTO settings (k, v) VALUES ('schema_version', '2') ON DUPLICATE KEY UPDATE v = '2'");
         }
     } finally {
         $pdo->query("SELECT RELEASE_LOCK('natnickids_migrate')");
@@ -177,4 +181,31 @@ function seed_initial(PDO $pdo): void
     $insRedir->execute(['/shop', '/books']);
     $insRedir->execute(['/about-us', '/about']);
     $insRedir->execute(['/contact-us', '/contact']);
+}
+
+function backfill_local_seed_images(PDO $pdo): void
+{
+    $seedFile = APP_DIR . '/seed/seed.json';
+    if (!is_file($seedFile)) {
+        return;
+    }
+    $seed = json_decode((string)file_get_contents($seedFile), true);
+    if (!is_array($seed)) {
+        return;
+    }
+    $upd = $pdo->prepare("UPDATE images SET path = ?, ext = ?, width = ?, height = ? WHERE source_url = ? AND (path = '' OR path IS NULL)");
+    $pdo->beginTransaction();
+    try {
+        foreach (array_merge($seed['products'] ?? [], $seed['posts'] ?? []) as $item) {
+            foreach ($item['images'] ?? [] as $im) {
+                if (!empty($im['path']) && !empty($im['source_url'])) {
+                    $upd->execute([$im['path'], $im['ext'] ?? 'webp', (int)($im['w'] ?? 800), (int)($im['h'] ?? 800), $im['source_url']]);
+                }
+            }
+        }
+        $pdo->commit();
+    } catch (Throwable $ex) {
+        $pdo->rollBack();
+        throw $ex;
+    }
 }
