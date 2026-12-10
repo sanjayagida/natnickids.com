@@ -5,6 +5,9 @@ require_admin();
 
 $q = trim((string)($_GET['q'] ?? ''));
 $cat = trim((string)($_GET['cat'] ?? ''));
+$page = max(1, (int)($_GET['page'] ?? 1));
+$perPage = 25;
+
 $where = ['1=1'];
 $params = [];
 $join = '';
@@ -18,12 +21,26 @@ if ($q !== '') {
     $where[] = '(p.name LIKE ? OR p.author LIKE ? OR p.isbn LIKE ?)';
     array_push($params, $like, $like, $like);
 }
-$products = attach_covers(db_all("SELECT DISTINCT p.* FROM products p $join WHERE " . implode(' AND ', $where) . ' ORDER BY p.sort_order ASC, p.id DESC', $params));
+$whereSql = implode(' AND ', $where);
+$total = (int)db_value("SELECT COUNT(DISTINCT p.id) FROM products p $join WHERE $whereSql", $params);
+$totalPages = max(1, (int)ceil($total / $perPage));
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
+$offset = ($page - 1) * $perPage;
+
+$products = attach_covers(db_all(
+    "SELECT DISTINCT p.* FROM products p $join WHERE $whereSql ORDER BY p.sort_order ASC, p.id DESC LIMIT $perPage OFFSET $offset",
+    $params
+));
 $cats = db_all('SELECT * FROM categories ORDER BY sort_order, name');
+
+$baseQuery = array_filter(['q' => $q, 'cat' => $cat], fn($v) => $v !== '');
+$pageHref = fn(int $p): string => '/admin/products.php?' . http_build_query($baseQuery + ['page' => $p]);
 
 ob_start(); ?>
 <div class="topbar">
-  <h1>Books (<?= count($products) ?>)</h1>
+  <h1>Books (<?= $total ?>)</h1>
   <a class="btn" href="/admin/product-edit.php">+ Add Book</a>
 </div>
 
@@ -44,11 +61,13 @@ ob_start(); ?>
     <table class="tbl">
       <thead><tr><th>Cover</th><th>Title</th><th>Age</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
       <tbody>
-        <?php foreach ($products as $p): ?>
+        <?php if (!$products): ?>
+          <tr><td colspan="7" class="muted">No books found.</td></tr>
+        <?php else: foreach ($products as $p): ?>
           <tr>
             <td style="width:56px;">
               <?php if ($u = img_url($p['cover'] ?? null, 400)): ?>
-                <img src="<?= e($u) ?>" alt="" style="width:46px;height:46px;object-fit:contain;border:1px solid var(--border);border-radius:6px;">
+                <img src="<?= e($u) ?>" alt="" loading="lazy" decoding="async" style="width:46px;height:46px;object-fit:contain;border:1px solid var(--border);border-radius:6px;">
               <?php endif; ?>
             </td>
             <td>
@@ -66,10 +85,27 @@ ob_start(); ?>
             <td><?= $p['is_visible'] ? '<span class="badge badge-paid">Visible</span>' : '<span class="badge">Hidden</span>' ?></td>
             <td><a class="btn btn-ghost btn-sm" href="/admin/product-edit.php?id=<?= (int)$p['id'] ?>">Edit</a></td>
           </tr>
-        <?php endforeach; ?>
+        <?php endforeach; endif; ?>
       </tbody>
     </table>
   </div>
+
+  <?php if ($totalPages > 1): ?>
+    <div class="pagination">
+      <span class="small muted">Showing <?= $offset + 1 ?>–<?= min($total, $offset + count($products)) ?> of <?= $total ?> books (Page <?= $page ?> of <?= $totalPages ?>)</span>
+      <nav class="page-links" aria-label="Books pagination">
+        <?php if ($page > 1): ?>
+          <a class="page-btn" href="<?= e($pageHref($page - 1)) ?>">&laquo; Prev</a>
+        <?php endif; ?>
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+          <a class="page-btn <?= $i === $page ? 'active' : '' ?>" href="<?= e($pageHref($i)) ?>"><?= $i ?></a>
+        <?php endfor; ?>
+        <?php if ($page < $totalPages): ?>
+          <a class="page-btn" href="<?= e($pageHref($page + 1)) ?>">Next &raquo;</a>
+        <?php endif; ?>
+      </nav>
+    </div>
+  <?php endif; ?>
 </div>
 <?php
 admin_render('Books', 'products', (string)ob_get_clean());

@@ -130,6 +130,16 @@ table.tbl th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .0
 
 .muted { color: var(--muted); }
 .small { font-size: 0.82rem; }
+.pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.page-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.page-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; color: var(--ink);
+  text-decoration: none; font-size: 0.85rem; font-weight: 700;
+}
+.page-btn:hover { background: #F1F5F9; }
+.page-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 @media (max-width: 900px) {
   .admin-shell { grid-template-columns: 1fr; }
   .sidebar { flex-direction: row; flex-wrap: wrap; }

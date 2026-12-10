@@ -19,7 +19,7 @@ ob_start(); ?>
       <?php foreach ($posts as $p): $im = $imgs[(int)$p['id']][0] ?? null; ?>
         <tr>
           <td style="width:64px;">
-            <?php if ($u = img_url($im, 400)): ?><img src="<?= e($u) ?>" alt="" style="width:54px;height:40px;object-fit:cover;border-radius:6px;"><?php endif; ?>
+            <?php if ($u = img_url($im, 400)): ?><img src="<?= e($u) ?>" alt="" loading="lazy" decoding="async" style="width:54px;height:40px;object-fit:cover;border-radius:6px;"><?php endif; ?>
           </td>
           <td><strong><?= e($p['title']) ?></strong><div class="small muted">/blog/<?= e($p['slug']) ?></div></td>
           <td class="small"><?= e(fmt_date($p['post_date'])) ?></td>
