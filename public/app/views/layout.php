@@ -14,6 +14,8 @@ $flashes = take_flashes();
 <?php endif; ?>
 <title><?= e($title ?? $siteName) ?></title>
 <meta name="description" content="<?= e($description ?? setting('site_tagline')) ?>">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
+<link rel="apple-touch-icon" href="<?= e(asset('assets/img/icon-180.png')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,9 +28,8 @@ $flashes = take_flashes();
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
-      <span class="brand-mark">N</span>
-      <span class="brand-name"><?= e($siteName) ?></span>
+    <a class="brand" href="/" aria-label="<?= e($siteName) ?>">
+      <img class="brand-logo" src="<?= e(asset('assets/img/logo.png')) ?>" alt="<?= e($siteName) ?>" width="250" height="94">
     </a>
 
     <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle Menu">&#9776;</button>
