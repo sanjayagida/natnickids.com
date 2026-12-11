@@ -51,6 +51,36 @@ a { color: var(--teal-dark); }
   background: #1E293B;
   color: #FCD34D;
 }
+.sidebar-credit {
+  margin-top: 12px;
+  padding: 10px 12px 0;
+  border-top: 1px solid #1E293B;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+.sidebar-credit a {
+  color: #94A3B8;
+  text-decoration: none;
+  font-weight: 600;
+}
+.sidebar-credit a:hover { color: #FCD34D; text-decoration: underline; }
+.admin-login-credit {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.admin-login-credit a {
+  color: var(--teal-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+.admin-login-credit a:hover { text-decoration: underline; }
+.admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.admin-actions form { margin: 0; }
+.btn-xs { padding: 4px 8px; font-size: 0.76rem; border-radius: 6px; }
+.btn-danger-ghost { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
+.btn-danger-ghost:hover { background: #FFE4E6; }
 .main-col { padding: 26px 30px; min-width: 0; }
 .topbar {
   display: flex;

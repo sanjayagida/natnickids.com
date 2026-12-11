@@ -35,6 +35,9 @@ function admin_render(string $title, string $activeNav, string $contentHtml): vo
     <div style="margin-top:auto;padding-top:16px;border-top:1px solid #1E293B;">
       <a class="nav-item" href="/" target="_blank">View Storefront &nearr;</a>
       <a class="nav-item" href="/admin/logout.php">Sign Out (<?= e($user['name'] ?: $user['email']) ?>)</a>
+      <div class="sidebar-credit">
+        Built by <a href="https://medialpartner.com" target="_blank" rel="noopener noreferrer">Medial Partner</a>
+      </div>
     </div>
   </aside>
   <main class="main-col">
