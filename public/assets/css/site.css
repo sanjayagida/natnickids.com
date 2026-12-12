@@ -695,6 +695,8 @@ img { max-width: 100%; height: auto; display: block; }
   .filter-bar .btn { width: 100%; }
   .post-grid { grid-template-columns: 1fr; gap: 16px; }
   .post-gallery { grid-template-columns: 1fr; }
+  .home-featured-grid > .book-card:nth-child(n + 5) { display: none; }
+  .home-post-grid > .post-card:nth-child(n + 3) { display: none; }
 
   /* Book Cards on Mobile (2-col without crowding) */
   .book-grid, .book-grid-compact { gap: 12px; }

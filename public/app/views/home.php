@@ -53,7 +53,7 @@ $showcase = $heroBooks ?? array_slice($featured, 0, 4);
       </div>
       <a class="link-more" href="/books">Shop all books &rarr;</a>
     </div>
-    <div class="book-grid">
+    <div class="book-grid home-featured-grid">
       <?php foreach ($featured as $book): ?>
         <?= book_card($book) ?>
       <?php endforeach; ?>
@@ -71,7 +71,7 @@ $showcase = $heroBooks ?? array_slice($featured, 0, 4);
       </div>
       <a class="link-more" href="/blog">All articles &rarr;</a>
     </div>
-    <div class="post-grid">
+    <div class="post-grid home-post-grid">
       <?php foreach ($posts as $po): $imgs = $postImages[(int)$po['id']] ?? []; ?>
         <article class="post-card">
           <a class="post-card-img" href="/blog/<?= e($po['slug']) ?>">
