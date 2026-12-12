@@ -36,7 +36,7 @@ $flashes = take_flashes();
 
     <ul class="nav-links" data-nav>
       <li><a href="/" class="<?= ($active ?? '') === 'home' ? 'active' : '' ?>">Home</a></li>
-      <li><a href="/books" class="<?= ($active ?? '') === 'books' ? 'active' : '' ?>">Shop Books</a></li>
+      <li><a href="/books" class="<?= ($active ?? '') === 'books' ? 'active' : '' ?>">Books</a></li>
       <li><a href="/blog" class="<?= ($active ?? '') === 'blog' ? 'active' : '' ?>">Blog &amp; Reviews</a></li>
       <li><a href="/about" class="<?= ($active ?? '') === 'about' ? 'active' : '' ?>">About Us</a></li>
       <li><a href="/contact" class="<?= ($active ?? '') === 'contact' ? 'active' : '' ?>">Contact</a></li>
