@@ -122,7 +122,7 @@ ob_start(); ?>
     <h1><?= $id ? 'Edit Book' : 'Add Book' ?></h1>
   </div>
   <?php if ($id): ?>
-    <div style="display:flex;gap:8px;">
+    <div class="topbar-actions">
       <a class="btn btn-ghost" href="/book/<?= e($book['slug']) ?>" target="_blank">Preview &nearr;</a>
       <form method="post" onsubmit="return confirm('Delete this book permanently?')">
         <?= csrf_field() ?>

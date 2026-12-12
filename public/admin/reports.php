@@ -36,7 +36,7 @@ foreach ($payments as $p) {
 ob_start(); ?>
 <div class="topbar">
   <h1>Reports</h1>
-  <form method="get" style="display:flex;gap:8px;align-items:center;">
+  <form method="get" class="filter-form">
     <input class="input" type="month" name="month" value="<?= e($month) ?>" style="width:auto;">
     <button class="btn" type="submit">View Month</button>
     <a class="btn btn-ghost" href="/admin/reports.php?month=<?= e($month) ?>&export=csv">Export CSV</a>
@@ -51,23 +51,25 @@ ob_start(); ?>
 
 <div class="card">
   <h2 style="margin:0 0 12px;font-size:1.1rem;">Payments Received in <?= e($month) ?></h2>
-  <table class="tbl">
-    <thead><tr><th>Date</th><th>Order</th><th>Customer</th><th>Method</th><th>Amount</th><th>Reference</th></tr></thead>
-    <tbody>
-      <?php if (!$payments): ?>
-        <tr><td colspan="6" class="muted">No payments recorded for this month.</td></tr>
-      <?php else: foreach ($payments as $p): ?>
-        <tr>
-          <td><?= e(fmt_date($p['paid_on'])) ?></td>
-          <td><a href="/admin/order.php?id=<?= (int)$p['order_id'] ?>"><?= e($p['order_code']) ?></a></td>
-          <td><?= e($p['customer_name']) ?></td>
-          <td><?= e($p['method']) ?></td>
-          <td><strong><?= e(idr($p['direction'] === 'refund' ? -$p['amount'] : $p['amount'])) ?></strong></td>
-          <td class="small muted"><?= e($p['reference']) ?></td>
-        </tr>
-      <?php endforeach; endif; ?>
-    </tbody>
-  </table>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Date</th><th>Order</th><th>Customer</th><th>Method</th><th>Amount</th><th>Reference</th></tr></thead>
+      <tbody>
+        <?php if (!$payments): ?>
+          <tr><td colspan="6" class="muted">No payments recorded for this month.</td></tr>
+        <?php else: foreach ($payments as $p): ?>
+          <tr>
+            <td style="white-space:nowrap;"><?= e(fmt_date($p['paid_on'])) ?></td>
+            <td style="white-space:nowrap;"><a href="/admin/order.php?id=<?= (int)$p['order_id'] ?>"><?= e($p['order_code']) ?></a></td>
+            <td><?= e($p['customer_name']) ?></td>
+            <td><?= e($p['method']) ?></td>
+            <td style="white-space:nowrap;"><strong><?= e(idr($p['direction'] === 'refund' ? -$p['amount'] : $p['amount'])) ?></strong></td>
+            <td class="small muted"><?= e($p['reference']) ?></td>
+          </tr>
+        <?php endforeach; endif; ?>
+      </tbody>
+    </table>
+  </div>
 </div>
 <?php
 admin_render('Reports', 'reports', (string)ob_get_clean());

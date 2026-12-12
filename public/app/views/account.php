@@ -19,7 +19,7 @@
         <?php else: ?>
           <?php foreach ($addresses as $a): ?>
             <div style="border:1.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <div>
+              <div style="min-width:0;flex:1;">
                 <strong><?= e($a['label']) ?></strong>
                 <?php if ($a['is_default']): ?><span class="status-pill" style="margin-left:6px;">Default</span><?php endif; ?>
                 <div class="small" style="margin-top:4px;">
@@ -27,7 +27,7 @@
                   <span class="muted"><?= nl2br(e($a['address_line'])) ?>, <?= e(trim($a['district'] . ', ' . $a['city'] . ', ' . $a['province'] . ' ' . $a['postal_code'], ', ')) ?></span>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;align-items:flex-start;">
+              <div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
                 <?php if (!$a['is_default']): ?>
                   <form method="post">
                     <?= csrf_field() ?>
@@ -92,7 +92,7 @@
           <p class="muted small">No orders placed yet.</p>
         <?php else: ?>
           <?php foreach ($orders as $o): ?>
-            <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <div>
                 <a href="/order/<?= e($o['order_code']) ?>?t=<?= e($o['access_token']) ?>" style="font-weight:700;text-decoration:none;color:var(--teal-dark);"><?= e($o['order_code']) ?></a>
                 <div class="small muted"><?= e(fmt_date($o['created_at'])) ?> · <?= e(idr($o['total'])) ?></div>

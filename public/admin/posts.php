@@ -13,22 +13,24 @@ ob_start(); ?>
 </div>
 
 <div class="card">
-  <table class="tbl">
-    <thead><tr><th>Cover</th><th>Title</th><th>Date</th><th>Status</th><th></th></tr></thead>
-    <tbody>
-      <?php foreach ($posts as $p): $im = $imgs[(int)$p['id']][0] ?? null; ?>
-        <tr>
-          <td style="width:64px;">
-            <?php if ($u = img_url($im, 400)): ?><img src="<?= e($u) ?>" alt="" loading="lazy" decoding="async" style="width:54px;height:40px;object-fit:cover;border-radius:6px;"><?php endif; ?>
-          </td>
-          <td><strong><?= e($p['title']) ?></strong><div class="small muted">/blog/<?= e($p['slug']) ?></div></td>
-          <td class="small"><?= e(fmt_date($p['post_date'])) ?></td>
-          <td><?= $p['is_visible'] ? '<span class="badge badge-paid">Published</span>' : '<span class="badge">Draft</span>' ?></td>
-          <td><a class="btn btn-ghost btn-sm" href="/admin/post-edit.php?id=<?= (int)$p['id'] ?>">Edit</a></td>
-        </tr>
-      <?php endforeach; ?>
-    </tbody>
-  </table>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Cover</th><th>Title</th><th>Date</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <?php foreach ($posts as $p): $im = $imgs[(int)$p['id']][0] ?? null; ?>
+          <tr>
+            <td style="width:64px;">
+              <?php if ($u = img_url($im, 400)): ?><img src="<?= e($u) ?>" alt="" loading="lazy" decoding="async" style="width:54px;height:40px;object-fit:cover;border-radius:6px;"><?php endif; ?>
+            </td>
+            <td><strong><?= e($p['title']) ?></strong><div class="small muted" style="word-break:break-word;">/blog/<?= e($p['slug']) ?></div></td>
+            <td class="small" style="white-space:nowrap;"><?= e(fmt_date($p['post_date'])) ?></td>
+            <td><?= $p['is_visible'] ? '<span class="badge badge-paid">Published</span>' : '<span class="badge">Draft</span>' ?></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/post-edit.php?id=<?= (int)$p['id'] ?>">Edit</a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
 </div>
 <?php
 admin_render('Blog & Reviews', 'posts', (string)ob_get_clean());

@@ -14,21 +14,23 @@
     <div style="display:flex;flex-direction:column;gap:20px;">
       <div class="panel">
         <h3>Books Ordered</h3>
-        <table class="cart-table">
-          <thead>
-            <tr><th>Book</th><th>Qty</th><th style="text-align:right;">Total</th></tr>
-          </thead>
-          <tbody>
-            <?php foreach ($items as $it): ?>
-              <tr>
-                <td><?= e($it['product_name']) ?> <span class="small muted">(<?= e(idr($it['unit_price'])) ?>)</span></td>
-                <td><?= (int)$it['qty'] ?></td>
-                <td style="text-align:right;font-weight:700;"><?= e(idr($it['line_total'])) ?></td>
-              </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-        <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;max-width:320px;margin-left:auto;">
+        <div class="table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr><th>Book</th><th>Qty</th><th style="text-align:right;">Total</th></tr>
+            </thead>
+            <tbody>
+              <?php foreach ($items as $it): ?>
+                <tr>
+                  <td><?= e($it['product_name']) ?> <span class="small muted">(<?= e(idr($it['unit_price'])) ?>)</span></td>
+                  <td><?= (int)$it['qty'] ?></td>
+                  <td style="text-align:right;font-weight:700;white-space:nowrap;"><?= e(idr($it['line_total'])) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+        <div class="order-totals-box">
           <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong><?= e(idr($money['subtotal'])) ?></strong></div>
           <div style="display:flex;justify-content:space-between;">
             <span>Shipping <?= $order['shipping_courier'] ? '(' . e(trim($order['shipping_courier'] . ' ' . $order['shipping_service'])) . ')' : '' ?></span>
@@ -84,7 +86,7 @@
         <?php if (!empty($order['shipping_tracking_no'])): ?>
           <div style="background:#E0F2FE;padding:12px;border-radius:10px;margin-top:10px;">
             <div class="small muted">Tracking Number (<?= e($order['shipping_courier'] ?: 'Courier') ?>)</div>
-            <strong style="font-size:1.05rem;"><?= e($order['shipping_tracking_no']) ?></strong>
+            <strong style="font-size:1.05rem;word-break:break-word;"><?= e($order['shipping_tracking_no']) ?></strong>
           </div>
         <?php endif; ?>
       </div>

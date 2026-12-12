@@ -27,18 +27,28 @@ function admin_render(string $title, string $activeNav, string $contentHtml): vo
 </head>
 <body>
 <div class="admin-shell">
-  <aside class="sidebar">
-    <a class="sidebar-brand" href="/admin/">Natnickids Admin</a>
-    <?php foreach ($nav as $k => [$label, $href]): ?>
-      <a class="nav-item <?= $activeNav === $k ? 'active' : '' ?>" href="<?= e($href) ?>"><?= e($label) ?></a>
-    <?php endforeach; ?>
-    <div style="margin-top:auto;padding-top:16px;border-top:1px solid #1E293B;">
-      <a class="nav-item" href="/" target="_blank">View Storefront &nearr;</a>
-      <a class="nav-item" href="/admin/logout.php">Sign Out (<?= e($user['name'] ?: $user['email']) ?>)</a>
-      <div class="sidebar-credit">
-        Built by <a href="https://medialpartner.com" target="_blank" rel="noopener noreferrer">Medial Partner</a>
-      </div>
+  <aside class="sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <a class="sidebar-brand" href="/admin/">Natnickids Admin</a>
+      <button class="sidebar-toggle" type="button" data-admin-nav-toggle aria-label="Toggle Menu" aria-expanded="false" aria-controls="admin-sidebar-menu">
+        <span class="sidebar-toggle-icon" aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
     </div>
+    <nav class="sidebar-menu" id="admin-sidebar-menu" aria-label="Admin Navigation">
+      <div class="sidebar-nav-list">
+        <?php foreach ($nav as $k => [$label, $href]): ?>
+          <a class="nav-item <?= $activeNav === $k ? 'active' : '' ?>" href="<?= e($href) ?>"><?= e($label) ?></a>
+        <?php endforeach; ?>
+      </div>
+      <div class="sidebar-footer">
+        <a class="nav-item" href="/" target="_blank">View Storefront &nearr;</a>
+        <a class="nav-item" href="/admin/logout.php">Sign Out (<?= e($user['name'] ?: $user['email']) ?>)</a>
+        <div class="sidebar-credit">
+          Built by <a href="https://medialpartner.com" target="_blank" rel="noopener noreferrer">Medial Partner</a>
+        </div>
+      </div>
+    </nav>
   </aside>
   <main class="main-col">
     <?php foreach ($flashes as $f): ?>
@@ -47,6 +57,31 @@ function admin_render(string $title, string $activeNav, string $contentHtml): vo
     <?= $contentHtml ?>
   </main>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sidebar = document.getElementById('admin-sidebar');
+  const btn = document.querySelector('[data-admin-nav-toggle]');
+  if (!sidebar || !btn) return;
+  const icon = btn.querySelector('.sidebar-toggle-icon');
+  const setOpen = (open) => {
+    sidebar.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (icon) icon.innerHTML = open ? '&times;' : '&#9776;';
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!sidebar.classList.contains('open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (sidebar.classList.contains('open') && !sidebar.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) setOpen(false);
+  });
+});
+</script>
 </body>
 </html>
 <?php

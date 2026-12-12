@@ -100,7 +100,7 @@ ob_start(); ?>
     <a class="small" href="/admin/orders.php">&larr; Back to Orders</a>
     <h1 style="margin-top:4px;"><?= e($order['order_code']) ?> <span class="badge badge-<?= e($order['status']) ?>"><?= e(order_status_label($order['status'])) ?></span></h1>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <div class="topbar-actions">
     <a class="btn btn-ghost" href="<?= e($trackUrl) ?>" target="_blank">Customer Link &nearr;</a>
     <a class="btn btn-ghost" href="<?= e('https://wa.me/' . preg_replace('/\D/', '', $order['customer_phone']) . '?text=' . rawurlencode("Hello {$order['customer_name']}, regarding your Natnickids order {$order['order_code']}: $trackUrl")) ?>" target="_blank">WhatsApp Customer</a>
   </div>
@@ -110,20 +110,22 @@ ob_start(); ?>
   <div>
     <div class="card">
       <h2 style="margin:0 0 12px;font-size:1.1rem;">Items (Est. Weight: <?= number_format(((int)$order['total_weight_grams']) / 1000, 2) ?> kg)</h2>
-      <table class="tbl">
-        <thead><tr><th>Book</th><th>Qty</th><th>Unit Price</th><th style="text-align:right;">Total</th></tr></thead>
-        <tbody>
-          <?php foreach ($items as $it): ?>
-            <tr>
-              <td><?= e($it['product_name']) ?></td>
-              <td><?= (int)$it['qty'] ?></td>
-              <td><?= e(idr($it['unit_price'])) ?></td>
-              <td style="text-align:right;"><strong><?= e(idr($it['line_total'])) ?></strong></td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
-      <div style="margin-top:14px;max-width:300px;margin-left:auto;font-size:0.95rem;">
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Book</th><th>Qty</th><th>Unit Price</th><th style="text-align:right;">Total</th></tr></thead>
+          <tbody>
+            <?php foreach ($items as $it): ?>
+              <tr>
+                <td><?= e($it['product_name']) ?></td>
+                <td><?= (int)$it['qty'] ?></td>
+                <td style="white-space:nowrap;"><?= e(idr($it['unit_price'])) ?></td>
+                <td style="text-align:right;white-space:nowrap;"><strong><?= e(idr($it['line_total'])) ?></strong></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+      <div class="order-totals-box">
         <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Subtotal</span><strong><?= e(idr($money['subtotal'])) ?></strong></div>
         <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Shipping</span><strong><?= $money['shipping_pending'] ? 'Not set' : e(idr($money['shipping_cost'])) ?></strong></div>
         <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Discount</span><strong>−<?= e(idr($money['discount'])) ?></strong></div>
@@ -165,20 +167,22 @@ ob_start(); ?>
     <div class="card">
       <h2 style="margin:0 0 12px;font-size:1.1rem;">2. Payments</h2>
       <?php if ($payments): ?>
-        <table class="tbl" style="margin-bottom:14px;">
-          <thead><tr><th>Date</th><th>Type</th><th>Method</th><th>Amount</th><th>Reference</th></tr></thead>
-          <tbody>
-            <?php foreach ($payments as $p): ?>
-              <tr>
-                <td><?= e(fmt_date($p['paid_on'])) ?></td>
-                <td><?= e(ucfirst($p['direction'])) ?></td>
-                <td><?= e($p['method']) ?></td>
-                <td><strong><?= e(idr($p['amount'])) ?></strong></td>
-                <td class="small muted"><?= e($p['reference']) ?></td>
-              </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table class="tbl">
+            <thead><tr><th>Date</th><th>Type</th><th>Method</th><th>Amount</th><th>Reference</th></tr></thead>
+            <tbody>
+              <?php foreach ($payments as $p): ?>
+                <tr>
+                  <td style="white-space:nowrap;"><?= e(fmt_date($p['paid_on'])) ?></td>
+                  <td><?= e(ucfirst($p['direction'])) ?></td>
+                  <td><?= e($p['method']) ?></td>
+                  <td style="white-space:nowrap;"><strong><?= e(idr($p['amount'])) ?></strong></td>
+                  <td class="small muted"><?= e($p['reference']) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
       <?php endif; ?>
       <form method="post" class="grid-3" style="align-items:end;">
         <?= csrf_field() ?>

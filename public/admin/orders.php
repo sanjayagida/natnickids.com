@@ -25,7 +25,7 @@ ob_start(); ?>
 </div>
 
 <div class="card">
-  <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+  <form method="get" class="filter-form" style="margin-bottom:16px;">
     <input class="input" type="search" name="q" value="<?= e($q) ?>" placeholder="Search code, customer, email, phone..." style="max-width:300px;">
     <select name="status" style="max-width:200px;">
       <option value="">All Statuses</option>

@@ -19,7 +19,7 @@
         <?php if (!$customer): ?>
           <div style="background:var(--surface-soft);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
             <span class="small">Have an account? Sign in to use saved delivery addresses.</span>
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <?php if (google_auth_enabled()): ?>
                 <a class="btn btn-ghost btn-sm" href="/auth/google?next=/checkout">Continue with Google</a>
               <?php endif; ?>
@@ -103,8 +103,8 @@
         <h3>Order Summary</h3>
         <?php foreach ($cart['items'] as $it): ?>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.92rem;">
-            <span><?= e($it['product']['name']) ?> &times; <?= (int)$it['qty'] ?></span>
-            <strong><?= e(idr($it['line_total'])) ?></strong>
+            <span style="min-width:0;overflow-wrap:break-word;"><?= e($it['product']['name']) ?> &times; <?= (int)$it['qty'] ?></span>
+            <strong style="white-space:nowrap;flex-shrink:0;"><?= e(idr($it['line_total'])) ?></strong>
           </div>
         <?php endforeach; ?>
         <div style="display:flex;justify-content:space-between;margin-top:14px;">

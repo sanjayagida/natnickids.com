@@ -45,7 +45,7 @@ ob_start(); ?>
 </div>
 
 <div class="card">
-  <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+  <form method="get" class="filter-form" style="margin-bottom:16px;">
     <input class="input" type="search" name="q" value="<?= e($q) ?>" placeholder="Search title, author, ISBN..." style="max-width:300px;">
     <select name="cat" style="max-width:220px;">
       <option value="">All Categories</option>

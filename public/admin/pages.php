@@ -23,7 +23,7 @@ ob_start(); ?>
   <form method="post" class="card">
     <?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= (int)$pg['id'] ?>">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
       <h3 style="margin:0;">/<?= e($pg['slug']) ?></h3>
       <a class="small" href="/<?= e($pg['slug']) ?>" target="_blank">Preview &nearr;</a>
     </div>

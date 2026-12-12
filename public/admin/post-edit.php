@@ -84,7 +84,7 @@ ob_start(); ?>
 <div class="topbar">
   <div><a class="small" href="/admin/posts.php">&larr; Back to Blog</a><h1><?= $id ? 'Edit Article' : 'New Article' ?></h1></div>
   <?php if ($id): ?>
-    <div style="display:flex;gap:8px;">
+    <div class="topbar-actions">
       <a class="btn btn-ghost" href="/blog/<?= e($post['slug']) ?>" target="_blank">Preview &nearr;</a>
       <form method="post" onsubmit="return confirm('Delete this article?')">
         <?= csrf_field() ?><input type="hidden" name="action" value="delete">

@@ -42,28 +42,30 @@ ob_start(); ?>
         <input type="hidden" name="is_visible" value="1">
       </form>
     <?php endforeach; ?>
-    <table class="tbl">
-      <thead><tr><th>Name</th><th>Age Range</th><th>Books</th><th>Sort</th><th></th></tr></thead>
-      <tbody>
-        <?php foreach ($cats as $c): $fid = 'cat-save-' . (int)$c['id']; ?>
-          <tr>
-            <td><input form="<?= $fid ?>" class="input" type="text" name="name" value="<?= e($c['name']) ?>" style="min-width:140px;"></td>
-            <td><input form="<?= $fid ?>" class="input" type="text" name="age_range" value="<?= e($c['age_range']) ?>" style="width:110px;"></td>
-            <td><?= (int)$c['n'] ?></td>
-            <td><input form="<?= $fid ?>" class="input" type="number" name="sort_order" value="<?= (int)$c['sort_order'] ?>" style="width:70px;"></td>
-            <td style="white-space:nowrap;">
-              <button form="<?= $fid ?>" class="btn btn-sm" type="submit">Save</button>
-              <form method="post" style="display:inline;" onsubmit="return confirm('Delete category?')">
-                <?= csrf_field() ?>
-                <input type="hidden" name="action" value="delete">
-                <input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
-                <button class="btn btn-ghost btn-sm" type="submit">Del</button>
-              </form>
-            </td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Name</th><th>Age Range</th><th>Books</th><th>Sort</th><th></th></tr></thead>
+        <tbody>
+          <?php foreach ($cats as $c): $fid = 'cat-save-' . (int)$c['id']; ?>
+            <tr>
+              <td><input form="<?= $fid ?>" class="input" type="text" name="name" value="<?= e($c['name']) ?>" style="min-width:140px;"></td>
+              <td><input form="<?= $fid ?>" class="input" type="text" name="age_range" value="<?= e($c['age_range']) ?>" style="width:110px;"></td>
+              <td><?= (int)$c['n'] ?></td>
+              <td><input form="<?= $fid ?>" class="input" type="number" name="sort_order" value="<?= (int)$c['sort_order'] ?>" style="width:70px;"></td>
+              <td style="white-space:nowrap;">
+                <button form="<?= $fid ?>" class="btn btn-sm" type="submit">Save</button>
+                <form method="post" style="display:inline;" onsubmit="return confirm('Delete category?')">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
+                  <button class="btn btn-ghost btn-sm" type="submit">Del</button>
+                </form>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="card">

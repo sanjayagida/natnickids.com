@@ -108,7 +108,7 @@ ob_start(); ?>
 
   <h3 style="margin:14px 0 8px;">Books</h3>
   <?php for ($r = 0; $r < 5; $r++): ?>
-    <div style="display:grid;grid-template-columns:1fr 100px;gap:10px;margin-bottom:8px;">
+    <div class="order-item-row">
       <select name="product_id[]">
         <option value="0">— Select Book —</option>
         <?php foreach ($books as $b): ?>

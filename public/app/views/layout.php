@@ -32,7 +32,7 @@ $flashes = take_flashes();
       <img class="brand-logo" src="<?= e(asset('assets/img/logo.png')) ?>" alt="<?= e($siteName) ?>" width="250" height="94">
     </a>
 
-    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle Menu">&#9776;</button>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
 
     <ul class="nav-links" data-nav>
       <li><a href="/" class="<?= ($active ?? '') === 'home' ? 'active' : '' ?>">Home</a></li>

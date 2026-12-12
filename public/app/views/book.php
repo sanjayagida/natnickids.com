@@ -60,16 +60,16 @@ $inStock = (int)$book['stock_qty'] > 0;
         <div class="buy-box">
           <?php if ($inStock): ?>
             <p class="small" style="margin:0 0 12px;color:#065F46;font-weight:700;">In Stock (<?= (int)$book['stock_qty'] ?> available)</p>
-            <form method="post" action="/cart" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <form method="post" action="/cart" class="buy-form">
               <?= csrf_field() ?>
               <input type="hidden" name="action" value="add">
               <input type="hidden" name="product_id" value="<?= (int)$book['id'] ?>">
               <input type="hidden" name="redirect" value="/cart">
-              <label class="small" style="font-weight:700;">Qty
-                <input class="input" type="number" name="qty" value="1" min="1" max="<?= (int)$book['stock_qty'] ?>" style="width:78px;display:inline-block;margin-left:6px;">
+              <label class="small buy-qty">Qty
+                <input class="input" type="number" name="qty" value="1" min="1" max="<?= (int)$book['stock_qty'] ?>" style="width:76px;">
               </label>
-              <button class="btn btn-coral" type="submit">Add to Bag</button>
-              <a class="btn btn-ghost" href="<?= e(wa_link('Hello Natnickids! Is "' . $book['name'] . '" available? ' . site_url('/book/' . $book['slug']))) ?>" target="_blank" rel="noopener">Ask via WhatsApp</a>
+              <button class="btn btn-coral buy-add-btn" type="submit">Add to Bag</button>
+              <a class="btn btn-ghost buy-wa-btn" href="<?= e(wa_link('Hello Natnickids! Is "' . $book['name'] . '" available? ' . site_url('/book/' . $book['slug']))) ?>" target="_blank" rel="noopener">Ask via WhatsApp</a>
             </form>
           <?php else: ?>
             <p class="small" style="margin:0 0 12px;color:#9F1239;font-weight:700;">Currently Out of Stock</p>

@@ -13,7 +13,7 @@ $recentOrders = db_all("SELECT * FROM orders ORDER BY id DESC LIMIT 10");
 ob_start(); ?>
 <div class="topbar">
   <h1>Dashboard</h1>
-  <div style="display:flex;gap:8px;">
+  <div class="topbar-actions">
     <a class="btn btn-ghost" href="/admin/product-edit.php">+ Add Book</a>
     <a class="btn" href="/admin/order-new.php">+ New Manual Order</a>
   </div>
@@ -57,17 +57,19 @@ ob_start(); ?>
     <?php if (!$lowStock): ?>
       <p class="muted small">All books have healthy stock.</p>
     <?php else: ?>
-      <table class="tbl">
-        <thead><tr><th>Book</th><th>Stock</th></tr></thead>
-        <tbody>
-          <?php foreach ($lowStock as $b): ?>
-            <tr>
-              <td><a href="/admin/product-edit.php?id=<?= (int)$b['id'] ?>"><?= e($b['name']) ?></a></td>
-              <td><strong><?= (int)$b['stock_qty'] ?></strong></td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Book</th><th>Stock</th></tr></thead>
+          <tbody>
+            <?php foreach ($lowStock as $b): ?>
+              <tr>
+                <td><a href="/admin/product-edit.php?id=<?= (int)$b['id'] ?>"><?= e($b['name']) ?></a></td>
+                <td><strong><?= (int)$b['stock_qty'] ?></strong></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
     <?php endif; ?>
   </div>
 </div>

@@ -19,7 +19,7 @@
           <form method="post" action="/cart">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="update">
-            <table class="cart-table">
+            <table class="cart-table cart-table-bag">
               <thead>
                 <tr>
                   <th>Book</th>
@@ -32,28 +32,28 @@
               <tbody>
                 <?php foreach ($cart['items'] as $it): $p = $it['product']; ?>
                   <tr>
-                    <td>
+                    <td class="cart-col-book">
                       <div class="cart-item-flex">
                         <?= img_tag($p['cover'] ?? null, $p['name'], '60px') ?>
-                        <div>
-                          <a href="/book/<?= e($p['slug']) ?>" style="font-weight:700;text-decoration:none;"><?= e($p['name']) ?></a>
+                        <div class="cart-item-info">
+                          <a href="/book/<?= e($p['slug']) ?>" class="cart-item-title"><?= e($p['name']) ?></a>
                           <div class="small muted"><?= (int)$p['stock_qty'] ?> in stock</div>
                         </div>
                       </div>
                     </td>
-                    <td><?= e(idr($it['unit_price'])) ?></td>
-                    <td>
-                      <input class="input" type="number" name="qty[<?= (int)$p['id'] ?>]" value="<?= (int)$it['qty'] ?>" min="0" max="<?= (int)$p['stock_qty'] ?>">
+                    <td class="cart-col-price" data-label="Unit Price"><?= e(idr($it['unit_price'])) ?></td>
+                    <td class="cart-col-qty" data-label="Qty">
+                      <input class="input cart-qty-input" type="number" name="qty[<?= (int)$p['id'] ?>]" value="<?= (int)$it['qty'] ?>" min="0" max="<?= (int)$p['stock_qty'] ?>" aria-label="Quantity for <?= e($p['name']) ?>">
                     </td>
-                    <td style="text-align:right;font-weight:700;"><?= e(idr($it['line_total'])) ?></td>
-                    <td style="text-align:right;">
-                      <button class="btn btn-ghost btn-sm" type="submit" name="qty[<?= (int)$p['id'] ?>]" value="0" title="Remove">&times;</button>
+                    <td class="cart-col-subtotal" data-label="Subtotal"><?= e(idr($it['line_total'])) ?></td>
+                    <td class="cart-col-remove">
+                      <button class="btn btn-ghost btn-sm cart-remove-btn" type="submit" name="qty[<?= (int)$p['id'] ?>]" value="0" title="Remove" aria-label="Remove <?= e($p['name']) ?>">&times;</button>
                     </td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>
             </table>
-            <div style="margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div class="cart-actions">
               <a class="btn btn-ghost" href="/books">&larr; Continue Shopping</a>
               <button class="btn" type="submit">Update Quantities</button>
             </div>

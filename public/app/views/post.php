@@ -19,7 +19,7 @@
       <?= plain_to_html($post['body']) ?>
 
       <?php if (count($images) > 1): ?>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px;">
+        <div class="post-gallery">
           <?php foreach (array_slice($images, 1) as $im): ?>
             <img src="<?= e(img_url($im, 900)) ?>" alt="<?= e($post['title']) ?>" style="border-radius:12px;border:1px solid var(--border);width:100%;aspect-ratio:4/3;object-fit:cover;">
           <?php endforeach; ?>
@@ -30,7 +30,7 @@
     <?php if ($relatedBooks): ?>
       <div style="margin-top:42px;">
         <h2 style="margin-bottom:16px;">Books Featured in This Review</h2>
-        <div class="book-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+        <div class="book-grid book-grid-compact">
           <?php foreach ($relatedBooks as $rb): ?>
             <?= book_card($rb) ?>
           <?php endforeach; ?>
