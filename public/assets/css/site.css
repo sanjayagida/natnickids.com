@@ -225,7 +225,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin-bottom: 14px; letter-spacing: -0.02em; }
 .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 54ch; margin: 0 0 24px; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   display: inline-flex;
@@ -286,14 +286,33 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  overflow: hidden;
   text-decoration: none;
-  transition: transform .15s, border-color .15s, box-shadow .15s;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
   display: flex;
   flex-direction: column;
+}
+.cat-card:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: var(--shadow); }
+.cat-card-media {
+  aspect-ratio: 4 / 3;
+  background: #FFF8EB;
+  overflow: hidden;
+  border-bottom: 1px solid #F7F1E3;
+}
+.cat-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .28s ease;
+}
+.cat-card:hover .cat-card-media img { transform: scale(1.04); }
+.cat-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
 }
-.cat-card:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: var(--shadow); }
 .cat-age {
   align-self: flex-start;
   font-size: 0.76rem;
@@ -303,8 +322,7 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 3px 10px;
   border-radius: 999px;
 }
-.cat-card h3 { font-size: 1.15rem; margin: 4px 0 0; }
-.cat-count { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.cat-card h3 { font-size: 1.1rem; margin: 2px 0 0; }
 
 /* Book Grid & Cards */
 .book-grid {
@@ -777,8 +795,11 @@ img { max-width: 100%; height: auto; display: block; }
     color: var(--muted);
   }
   .cart-table-bag .cart-qty-input {
-    width: 72px;
+    width: 76px;
+    min-width: 76px;
     padding: 7px 8px;
+    font-size: 1rem;
+    font-weight: 700;
     text-align: center;
   }
   .cart-table-bag .cart-col-subtotal {
@@ -811,8 +832,8 @@ img { max-width: 100%; height: auto; display: block; }
   .brand-logo { height: 30px; }
   .icon-pill { padding: 5px 9px; font-size: 0.78rem; }
   .cat-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .cat-card { padding: 14px; }
-  .cat-card h3 { font-size: 1rem; }
+  .cat-card-body { padding: 10px 12px 12px; gap: 5px; }
+  .cat-card h3 { font-size: 0.96rem; }
   .book-specs { grid-template-columns: 1fr; }
   .hero-cta .btn { width: 100%; }
 }

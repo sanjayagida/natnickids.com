@@ -12,13 +12,6 @@ $showcase = array_slice($featured, 0, 4);
         <a class="btn btn-coral" href="/books">Browse All Books</a>
         <a class="btn btn-ghost" href="/blog">Read Book Reviews</a>
       </div>
-      <?php if ($ages): ?>
-        <div class="hero-chips">
-          <?php foreach ($ages as $age): ?>
-            <a class="chip" href="/books?age=<?= rawurlencode($age) ?>">Age <?= e($age) ?></a>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
     </div>
 
     <div class="hero-showcase">
@@ -41,11 +34,27 @@ $showcase = array_slice($featured, 0, 4);
       <a class="link-more" href="/books">View full catalog &rarr;</a>
     </div>
     <div class="cat-strip">
-      <?php foreach ($categories as $c): ?>
-        <a class="cat-card" href="/books?category=<?= e($c['slug']) ?>">
-          <?php if (!empty($c['age_range'])): ?><span class="cat-age"><?= e($c['age_range']) ?></span><?php endif; ?>
-          <h3><?= e($c['name']) ?></h3>
-          <span class="cat-count"><?= (int)$c['book_count'] ?> books</span>
+      <?php foreach ($categories as $c):
+        $slug = (string)$c['slug'];
+        $catImg = null;
+        foreach (['webp', 'jpg', 'png'] as $ext) {
+            $rel = 'assets/img/categories/' . $slug . '.' . $ext;
+            if (is_file(PUBLIC_DIR . '/' . $rel)) {
+                $catImg = $rel;
+                break;
+            }
+        }
+      ?>
+        <a class="cat-card" href="/books?category=<?= e($slug) ?>">
+          <?php if ($catImg): ?>
+            <div class="cat-card-media">
+              <img src="<?= e(asset($catImg)) ?>" alt="<?= e($c['name']) ?>" width="640" height="480" loading="lazy" decoding="async">
+            </div>
+          <?php endif; ?>
+          <div class="cat-card-body">
+            <?php if (!empty($c['age_range'])): ?><span class="cat-age"><?= e($c['age_range']) ?></span><?php endif; ?>
+            <h3><?= e($c['name']) ?></h3>
+          </div>
         </a>
       <?php endforeach; ?>
     </div>
