@@ -32,6 +32,7 @@ jobs:
           MAIL_PORT: ${{ vars.MAIL_PORT || '465' }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_FROM_EMAIL: ${{ vars.MAIL_FROM_EMAIL }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
         run: |
@@ -57,7 +58,7 @@ jobs:
                 "encryption" => "ssl",
                 "username" => getenv("MAIL_USERNAME") ?: "",
                 "password" => getenv("MAIL_PASSWORD") ?: "",
-                "from_email" => getenv("ADMIN_EMAIL") ?: "info@natnickids.com",
+                "from_email" => getenv("MAIL_FROM_EMAIL") ?: (getenv("MAIL_USERNAME") ?: (getenv("ADMIN_EMAIL") ?: "info@natnickids.com")),
                 "from_name" => "Natnickids",
               ],
               "google_client_id" => getenv("GOOGLE_CLIENT_ID") ?: "",
