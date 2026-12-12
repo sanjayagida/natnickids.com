@@ -14,6 +14,17 @@ if (is_post()) {
             set_setting($k, post_str($k, 4000));
         }
         flash('ok', 'Store settings updated.');
+    } elseif ($act === 'save_hero_books') {
+        $mode = post_str('hero_books_mode', 20);
+        if (!in_array($mode, ['newest', 'manual', 'featured'], true)) {
+            $mode = 'newest';
+        }
+        set_setting('hero_books_mode', $mode);
+        for ($i = 1; $i <= 4; $i++) {
+            $bid = max(0, post_int('hero_book_' . $i, 0));
+            set_setting('hero_book_' . $i, (string)$bid);
+        }
+        flash('ok', 'Homepage hero showcase books updated.');
     } elseif ($act === 'test_email') {
         $to = post_str('test_to', 190);
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
@@ -90,6 +101,15 @@ if (is_post()) {
 }
 
 $admins = db_all('SELECT id, name, email, role, is_active, last_login_at FROM admin_users ORDER BY id ASC');
+$allVisibleBooks = db_all('SELECT id, name, stock_qty, is_featured FROM products WHERE is_visible = 1 ORDER BY name ASC');
+$heroMode = (string)setting('hero_books_mode', 'newest');
+$heroSlots = [
+    1 => (int)setting('hero_book_1', '0'),
+    2 => (int)setting('hero_book_2', '0'),
+    3 => (int)setting('hero_book_3', '0'),
+    4 => (int)setting('hero_book_4', '0'),
+];
+$heroPreview = hero_showcase_books();
 $masterCount = 0;
 foreach ($admins as $adm) {
     if ($adm['role'] === 'master' && (int)$adm['is_active'] === 1) {
@@ -100,30 +120,98 @@ ob_start(); ?>
 <div class="topbar"><h1>Settings</h1></div>
 
 <div class="split">
-  <form method="post" class="card">
-    <?= csrf_field() ?>
-    <input type="hidden" name="action" value="save_store">
-    <h2 style="margin-top:0;font-size:1.1rem;">Storefront &amp; Contact Settings</h2>
-    <div class="grid-2">
-      <div class="field"><label>Store Name</label><input class="input" type="text" name="site_name" value="<?= e(setting('site_name')) ?>"></div>
-      <div class="field"><label>Tagline</label><input class="input" type="text" name="site_tagline" value="<?= e(setting('site_tagline')) ?>"></div>
-    </div>
-    <div class="field"><label>Top Announcement Bar</label><input class="input" type="text" name="announcement_bar" value="<?= e(setting('announcement_bar')) ?>"></div>
-    <div class="field"><label>Homepage Hero Title</label><input class="input" type="text" name="hero_title" value="<?= e(setting('hero_title')) ?>"></div>
-    <div class="field"><label>Homepage Hero Subtitle</label><textarea name="hero_subtitle" rows="2"><?= e(setting('hero_subtitle')) ?></textarea></div>
-    <div class="grid-2">
-      <div class="field"><label>Public Store Email</label><input class="input" type="email" name="store_email" value="<?= e(setting('store_email')) ?>"></div>
-      <div class="field"><label>Order Notification Email</label><input class="input" type="email" name="admin_email" value="<?= e(setting('admin_email')) ?>"></div>
-    </div>
-    <div class="grid-3">
-      <div class="field"><label>Phone Display</label><input class="input" type="text" name="store_phone" value="<?= e(setting('store_phone')) ?>"></div>
-      <div class="field"><label>WhatsApp Number (62...)</label><input class="input" type="text" name="store_whatsapp" value="<?= e(setting('store_whatsapp')) ?>"></div>
-      <div class="field"><label>Instagram</label><input class="input" type="text" name="store_instagram" value="<?= e(setting('store_instagram')) ?>"></div>
-    </div>
-    <div class="field"><label>Store Address</label><textarea name="store_address" rows="2"><?= e(setting('store_address')) ?></textarea></div>
-    <div class="field"><label>Bank Transfer Instructions (shown in Invoice Email &amp; Order Page)</label><textarea name="bank_instructions" rows="5"><?= e(setting('bank_instructions')) ?></textarea></div>
-    <button class="btn" type="submit">Save Store Settings</button>
-  </form>
+  <div>
+    <form method="post" class="card">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="save_hero_books">
+      <h2 style="margin-top:0;font-size:1.1rem;">Homepage Hero Showcase (4 Books)</h2>
+      <p class="small muted" style="margin:0 0 14px;">Choose whether the 4 cover tiles in the homepage hero update automatically with newly uploaded books, or pick 4 specific featured books manually.</p>
+
+      <?php if ($heroPreview): ?>
+        <div class="hero-preview-grid" style="margin-bottom:16px;">
+          <?php foreach ($heroPreview as $idx => $hb): ?>
+            <div class="hero-preview-item">
+              <?php if ($u = img_url($hb['cover'] ?? null, 400)): ?>
+                <img src="<?= e($u) ?>" alt="<?= e($hb['name']) ?>" loading="lazy" decoding="async">
+              <?php endif; ?>
+              <div class="hero-preview-title"><?= ($idx + 1) . '. ' . e($hb['name']) ?></div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+
+      <div class="field">
+        <label>Hero Showcase Mode</label>
+        <select name="hero_books_mode" id="hero-books-mode">
+          <option value="newest" <?= $heroMode === 'newest' ? 'selected' : '' ?>>Auto — Latest Uploaded Books (updates whenever a new book is added)</option>
+          <option value="manual" <?= $heroMode === 'manual' ? 'selected' : '' ?>>Manual — Pick 4 Specific Books Below</option>
+          <option value="featured" <?= $heroMode === 'featured' ? 'selected' : '' ?>>Auto — Featured Books (newest featured books first)</option>
+        </select>
+      </div>
+
+      <div id="hero-manual-slots" class="grid-2" style="<?= $heroMode === 'manual' ? '' : 'opacity:0.55;' ?>">
+        <?php for ($slot = 1; $slot <= 4; $slot++): ?>
+          <div class="field">
+            <label>Hero Book #<?= $slot ?></label>
+            <select name="hero_book_<?= $slot ?>">
+              <option value="0">— Auto (Latest Book) —</option>
+              <?php foreach ($allVisibleBooks as $bk): ?>
+                <option value="<?= (int)$bk['id'] ?>" <?= $heroSlots[$slot] === (int)$bk['id'] ? 'selected' : '' ?>>
+                  <?= e($bk['name']) ?><?= (int)$bk['stock_qty'] <= 0 ? ' (Out of stock)' : '' ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        <?php endfor; ?>
+      </div>
+
+      <button class="btn" type="submit">Save Hero Books</button>
+      <script>
+        (function() {
+          var sel = document.getElementById('hero-books-mode');
+          var slots = document.getElementById('hero-manual-slots');
+          if (!sel || !slots) return;
+          var sync = function() {
+            slots.style.opacity = sel.value === 'manual' ? '1' : '0.55';
+          };
+          sel.addEventListener('change', sync);
+          slots.querySelectorAll('select').forEach(function(s) {
+            s.addEventListener('change', function() {
+              if (s.value !== '0' && sel.value !== 'manual') {
+                sel.value = 'manual';
+                sync();
+              }
+            });
+          });
+        })();
+      </script>
+    </form>
+
+    <form method="post" class="card">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="save_store">
+      <h2 style="margin-top:0;font-size:1.1rem;">Storefront &amp; Contact Settings</h2>
+      <div class="grid-2">
+        <div class="field"><label>Store Name</label><input class="input" type="text" name="site_name" value="<?= e(setting('site_name')) ?>"></div>
+        <div class="field"><label>Tagline</label><input class="input" type="text" name="site_tagline" value="<?= e(setting('site_tagline')) ?>"></div>
+      </div>
+      <div class="field"><label>Top Announcement Bar</label><input class="input" type="text" name="announcement_bar" value="<?= e(setting('announcement_bar')) ?>"></div>
+      <div class="field"><label>Homepage Hero Title</label><input class="input" type="text" name="hero_title" value="<?= e(setting('hero_title')) ?>"></div>
+      <div class="field"><label>Homepage Hero Subtitle</label><textarea name="hero_subtitle" rows="2"><?= e(setting('hero_subtitle')) ?></textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>Public Store Email</label><input class="input" type="email" name="store_email" value="<?= e(setting('store_email')) ?>"></div>
+        <div class="field"><label>Order Notification Email</label><input class="input" type="email" name="admin_email" value="<?= e(setting('admin_email')) ?>"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Phone Display</label><input class="input" type="text" name="store_phone" value="<?= e(setting('store_phone')) ?>"></div>
+        <div class="field"><label>WhatsApp Number (62...)</label><input class="input" type="text" name="store_whatsapp" value="<?= e(setting('store_whatsapp')) ?>"></div>
+        <div class="field"><label>Instagram</label><input class="input" type="text" name="store_instagram" value="<?= e(setting('store_instagram')) ?>"></div>
+      </div>
+      <div class="field"><label>Store Address</label><textarea name="store_address" rows="2"><?= e(setting('store_address')) ?></textarea></div>
+      <div class="field"><label>Bank Transfer Instructions (shown in Invoice Email &amp; Order Page)</label><textarea name="bank_instructions" rows="5"><?= e(setting('bank_instructions')) ?></textarea></div>
+      <button class="btn" type="submit">Save Store Settings</button>
+    </form>
+  </div>
 
   <div>
     <form method="post" class="card">

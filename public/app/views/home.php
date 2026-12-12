@@ -1,6 +1,6 @@
 <?php
 require_once APP_DIR . '/views/_card.php';
-$showcase = array_slice($featured, 0, 4);
+$showcase = $heroBooks ?? array_slice($featured, 0, 4);
 ?>
 <section class="hero">
   <div class="wrap hero-grid">
@@ -34,27 +34,10 @@ $showcase = array_slice($featured, 0, 4);
       <a class="link-more" href="/books">View full catalog &rarr;</a>
     </div>
     <div class="cat-strip">
-      <?php foreach ($categories as $c):
-        $slug = (string)$c['slug'];
-        $catImg = null;
-        foreach (['webp', 'jpg', 'png'] as $ext) {
-            $rel = 'assets/img/categories/' . $slug . '.' . $ext;
-            if (is_file(PUBLIC_DIR . '/' . $rel)) {
-                $catImg = $rel;
-                break;
-            }
-        }
-      ?>
-        <a class="cat-card" href="/books?category=<?= e($slug) ?>">
-          <?php if ($catImg): ?>
-            <div class="cat-card-media">
-              <img src="<?= e(asset($catImg)) ?>" alt="<?= e($c['name']) ?>" width="640" height="480" loading="lazy" decoding="async">
-            </div>
-          <?php endif; ?>
-          <div class="cat-card-body">
-            <?php if (!empty($c['age_range'])): ?><span class="cat-age"><?= e($c['age_range']) ?></span><?php endif; ?>
-            <h3><?= e($c['name']) ?></h3>
-          </div>
+      <?php foreach ($categories as $c): ?>
+        <a class="cat-card" href="/books?category=<?= e($c['slug']) ?>">
+          <?php if (!empty($c['age_range'])): ?><span class="cat-age"><?= e($c['age_range']) ?></span><?php endif; ?>
+          <h3><?= e($c['name']) ?></h3>
         </a>
       <?php endforeach; ?>
     </div>

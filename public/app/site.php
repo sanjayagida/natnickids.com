@@ -142,6 +142,7 @@ function site_dispatch(): void
 function site_home(): void
 {
     $categories = categories_with_counts();
+    $heroBooks = hero_showcase_books();
     $featured = query_books(['featured' => 1, 'in_stock' => 1], 8, 0)['items'];
     if (count($featured) < 8) {
         $featured = query_books(['in_stock' => 1], 8, 0)['items'];
@@ -151,6 +152,7 @@ function site_home(): void
 
     site_render('home', [
         'categories' => $categories,
+        'heroBooks' => $heroBooks,
         'featured' => $featured,
         'posts' => $posts,
         'postImages' => $postImages,

@@ -138,6 +138,71 @@ function query_books(array $filters = [], int $limit = 24, int $offset = 0): arr
     return ['items' => $rows, 'total' => $total];
 }
 
+function hero_showcase_books(): array
+{
+    $mode = (string)setting('hero_books_mode', 'newest');
+    $picked = [];
+    $usedIds = [];
+
+    if ($mode === 'manual') {
+        $ids = [];
+        for ($i = 1; $i <= 4; $i++) {
+            $id = (int)setting('hero_book_' . $i, '0');
+            if ($id > 0 && !in_array($id, $ids, true)) {
+                $ids[] = $id;
+            }
+        }
+        if ($ids) {
+            $in = implode(',', array_fill(0, count($ids), '?'));
+            $rows = attach_covers(db_all("SELECT * FROM products WHERE is_visible = 1 AND id IN ($in)", $ids));
+            $byId = [];
+            foreach ($rows as $r) {
+                $byId[(int)$r['id']] = $r;
+            }
+            foreach ($ids as $id) {
+                if (isset($byId[$id])) {
+                    $picked[] = $byId[$id];
+                    $usedIds[] = $id;
+                }
+            }
+        }
+    } elseif ($mode === 'featured') {
+        $rows = query_books(['featured' => 1, 'in_stock' => 1, 'sort' => 'newest'], 4, 0)['items'];
+        foreach ($rows as $r) {
+            $picked[] = $r;
+            $usedIds[] = (int)$r['id'];
+        }
+    }
+
+    if (count($picked) < 4) {
+        $latest = query_books(['in_stock' => 1, 'sort' => 'newest'], 8, 0)['items'];
+        foreach ($latest as $r) {
+            if (count($picked) >= 4) {
+                break;
+            }
+            if (!in_array((int)$r['id'], $usedIds, true)) {
+                $picked[] = $r;
+                $usedIds[] = (int)$r['id'];
+            }
+        }
+    }
+
+    if (count($picked) < 4) {
+        $latestAny = query_books(['sort' => 'newest'], 8, 0)['items'];
+        foreach ($latestAny as $r) {
+            if (count($picked) >= 4) {
+                break;
+            }
+            if (!in_array((int)$r['id'], $usedIds, true)) {
+                $picked[] = $r;
+                $usedIds[] = (int)$r['id'];
+            }
+        }
+    }
+
+    return array_slice($picked, 0, 4);
+}
+
 function post_images_map(array $postIds): array
 {
     if (!$postIds) {
