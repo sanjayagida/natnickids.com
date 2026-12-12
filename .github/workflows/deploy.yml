@@ -21,7 +21,7 @@ jobs:
 
       - name: Write server config from secrets
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://natnickids.medialpartner.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://natnickids.com' }}
           DB_HOST: ${{ secrets.DB_HOST }}
           DB_NAME: ${{ secrets.DB_NAME }}
           DB_USER: ${{ secrets.DB_USER }}
@@ -40,7 +40,7 @@ jobs:
           done
           php -r '
             $c = [
-              "site_url" => rtrim(getenv("SITE_URL") ?: "https://natnickids.medialpartner.com", "/"),
+              "site_url" => rtrim(getenv("SITE_URL") ?: "https://natnickids.com", "/"),
               "debug" => false,
               "timezone" => "Asia/Makassar",
               "db_host" => getenv("DB_HOST") ?: "localhost",
@@ -76,17 +76,20 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           protocol: ftps
+          security: loose
           local-dir: public/
           server-dir: ${{ vars.FTP_SERVER_DIR || '/' }}
           exclude: |
             **/.git*
             **/.git*/**
+            _OLDSITE
+            _OLDSITE/**
             uploads/20*/**
             storage/logs/**
 
       - name: Smoke test
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://natnickids.medialpartner.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://natnickids.com' }}
         run: |
           sleep 5
           base="${SITE_URL%/}"
