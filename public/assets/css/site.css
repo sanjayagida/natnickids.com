@@ -656,9 +656,9 @@ img { max-width: 100%; height: auto; display: block; }
   .top-bar { font-size: 0.78rem; padding: 7px 12px; line-height: 1.35; }
 
   /* Mobile Header */
-  .header-inner { min-height: 62px; gap: 8px; }
+  .header-inner { min-height: 66px; gap: 8px; }
   .brand { order: 1; margin-right: auto; }
-  .brand-logo { height: 34px; }
+  .brand-logo { height: 44px; }
   .header-actions { order: 2; gap: 6px; flex-shrink: 0; }
   .icon-pill { padding: 6px 11px; font-size: 0.84rem; gap: 5px; white-space: nowrap; }
   .cart-badge { padding: 1px 6px; font-size: 0.74rem; }
@@ -810,11 +810,14 @@ img { max-width: 100%; height: auto; display: block; }
   .footer-grid { gap: 22px; }
 }
 @media (max-width: 480px) {
-  .brand-logo { height: 30px; }
+  .brand-logo { height: 40px; }
   .icon-pill { padding: 5px 9px; font-size: 0.78rem; }
   .cat-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .cat-card { padding: 14px; gap: 6px; }
   .cat-card h3 { font-size: 1rem; }
   .book-specs { grid-template-columns: 1fr; }
   .hero-cta .btn { width: 100%; }
+}
+@media (max-width: 360px) {
+  .brand-logo { height: 35px; }
 }
