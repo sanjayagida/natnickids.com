@@ -1,10 +1,14 @@
 Options -Indexes
 RewriteEngine On
 
+# Retired demo/staging host: send everything to the live store
+RewriteCond %{HTTP_HOST} ^natnickids\.medialpartner\.com$ [NC]
+RewriteRule ^ https://natnickids.com%{REQUEST_URI} [R=301,L]
+
 # Force HTTPS on live domains when behind proxy or Apache SSL
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteCond %{HTTP_HOST} ^(?:natnickids\.com|www\.natnickids\.com|natnickids\.medialpartner\.com)$ [NC]
+RewriteCond %{HTTP_HOST} ^(?:natnickids\.com|www\.natnickids\.com)$ [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # Allow direct access to existing files (assets, uploads, admin PHP files)

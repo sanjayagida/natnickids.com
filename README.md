@@ -1,7 +1,7 @@
 # Natnickids.com
 
 Children's & Baby Bookstore (Bali, Indonesia). Pure PHP 8.2+ + MySQL, no WordPress/framework.
-Staging: `https://natnickids.medialpartner.com`
+Retired demo `natnickids.medialpartner.com` redirects (301) to production.
 Production: `https://natnickids.com`
 
 ## Architecture
@@ -31,7 +31,7 @@ Set these in **GitHub Repository -> Settings -> Secrets and variables -> Actions
 | `DB_PASSWORD` | Secret | MySQL password |
 | `ADMIN_PASSWORD` | Secret | Initial admin password (used on first run when `admin_users` is empty) |
 | `ADMIN_EMAIL` | Variable | Initial admin email (default `info@natnickids.com`) |
-| `SITE_URL` | Variable | e.g. `https://natnickids.medialpartner.com` |
+| `SITE_URL` | Variable | e.g. `https://natnickids.com` |
 | `FTP_SERVER_DIR` | Variable | Remote directory relative to FTP login root (default `/`) |
 | `MAIL_HOST` | Secret | Optional SMTP host |
 | `MAIL_PORT` | Variable | Optional SMTP port (default `465`) |
