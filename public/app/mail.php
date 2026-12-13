@@ -138,7 +138,9 @@ function smtp_send(array $cfg, string $fromEmail, string $fromName, string $to, 
             $cmd(base64_encode((string)$cfg['username']), 334);
             $cmd(base64_encode((string)$cfg['password']), 235);
         }
-        $cmd('MAIL FROM:<' . $fromEmail . '>', 250);
+        // Envelope sender must be the authenticated mailbox (Hostinger rejects others with 553).
+        $envelope = filter_var((string)($cfg['username'] ?? ''), FILTER_VALIDATE_EMAIL) ? (string)$cfg['username'] : $fromEmail;
+        $cmd('MAIL FROM:<' . $envelope . '>', 250);
         $cmd('RCPT TO:<' . $to . '>', [250, 251]);
         $cmd('DATA', 354);
 
