@@ -92,6 +92,11 @@ $money = order_money($order);
 $payments = db_all('SELECT * FROM payments WHERE order_id = ? ORDER BY paid_on ASC, id ASC', [$id]);
 $messages = db_all('SELECT * FROM order_messages WHERE order_id = ? ORDER BY id ASC', [$id]);
 $logs = db_all('SELECT l.*, u.name AS admin_name FROM order_status_log l LEFT JOIN admin_users u ON u.id = l.admin_id WHERE l.order_id = ? ORDER BY l.id DESC', [$id]);
+try {
+    $emailLogs = db_all('SELECT * FROM email_log WHERE order_id = ? ORDER BY id DESC LIMIT 30', [$id]);
+} catch (Throwable) {
+    $emailLogs = [];
+}
 $trackUrl = site_url('/order/' . $order['order_code'] . '?t=' . $order['access_token']);
 
 ob_start(); ?>
@@ -267,6 +272,20 @@ ob_start(); ?>
           <div class="small" style="padding:4px 0;border-bottom:1px solid var(--border);">
             <strong><?= e(order_status_label($lg['to_status'])) ?></strong> · <span class="muted"><?= e(fmt_date($lg['created_at'], 'j M H:i')) ?></span>
             <?php if (!empty($lg['note'])): ?><div class="muted"><?= e($lg['note']) ?></div><?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="small muted" style="font-weight:700;margin-bottom:6px;">Email Log</div>
+        <?php if (!$emailLogs): ?>
+          <div class="small muted">No emails recorded for this order.</div>
+        <?php endif; ?>
+        <?php foreach ($emailLogs as $el): ?>
+          <div class="small" style="padding:4px 0;border-bottom:1px solid var(--border);">
+            <strong style="color:<?= $el['status'] === 'sent' ? '#0F766E' : '#DC2626' ?>;"><?= e(strtoupper($el['status'])) ?></strong>
+            · <span class="muted"><?= e(fmt_date($el['created_at'], 'j M H:i')) ?></span>
+            <div><?= e($el['to_email']) ?> — <?= e($el['subject']) ?></div>
+            <?php if (!empty($el['error'])): ?><div style="color:#DC2626;word-break:break-word;"><?= e($el['error']) ?></div><?php endif; ?>
           </div>
         <?php endforeach; ?>
       </div>
