@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 function migrate(PDO $pdo): void
 {
@@ -36,6 +36,11 @@ function migrate(PDO $pdo): void
         if ($v < 2) {
             backfill_local_seed_images($pdo);
             $pdo->exec("INSERT INTO settings (k, v) VALUES ('schema_version', '2') ON DUPLICATE KEY UPDATE v = '2'");
+        }
+        if ($v < 3) {
+            // Covers for 4 books were never localized from the old WordPress site.
+            backfill_local_seed_images($pdo);
+            $pdo->exec("INSERT INTO settings (k, v) VALUES ('schema_version', '3') ON DUPLICATE KEY UPDATE v = '3'");
         }
     } finally {
         $pdo->query("SELECT RELEASE_LOCK('natnickids_migrate')");
