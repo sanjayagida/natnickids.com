@@ -9,6 +9,7 @@ function send_mail(string $to, string $subject, string $html, ?string $text = nu
 {
     $cfg = config('mail', []);
     $error = null;
+    $smtpErr = null;
     $fromEmail = (string)($cfg['from_email'] ?? setting('store_email', 'info@natnickids.com'));
     $fromName  = (string)($cfg['from_name'] ?? setting('site_name', 'Natnickids'));
 
@@ -60,11 +61,18 @@ function send_mail(string $to, string $subject, string $html, ?string $text = nu
         $GLOBALS['mail_last_error'] = $error;
         error_log('Mail error to ' . $to . ': ' . $error);
     }
+    $warning = null;
+    if ($error === null && !empty($smtpErr)) {
+        // Delivered only via PHP mail() fallback (unsigned, often spam-foldered): keep the SMTP reason visible.
+        $warning = 'SMTP failed, sent via PHP mail() fallback: ' . $smtpErr;
+        $GLOBALS['mail_last_warning'] = $warning;
+        error_log('Mail warning to ' . $to . ': ' . $warning);
+    }
 
     try {
         db_query(
             'INSERT INTO email_log (order_id, to_email, subject, status, error) VALUES (?, ?, ?, ?, ?)',
-            [$orderId, $to, substr($subject, 0, 255), $error ? 'failed' : 'sent', $error]
+            [$orderId, $to, substr($subject, 0, 255), $error ? 'failed' : 'sent', $error ?? $warning]
         );
     } catch (Throwable) {
     }

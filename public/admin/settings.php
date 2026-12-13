@@ -31,7 +31,11 @@ if (is_post()) {
             flash('err', 'Please enter a valid recipient email.');
         } else {
             $ok = send_mail($to, 'Natnickids Email Test', '<p>This is a test email from Natnickids Admin at ' . e(site_url('/')) . '.</p>');
-            flash($ok ? 'ok' : 'err', $ok ? "Test email sent to $to (locally saved to storage/logs/mail/ if SMTP is blank)." : ('Email failed: ' . ($GLOBALS['mail_last_error'] ?? 'unknown')));
+            if ($ok && !empty($GLOBALS['mail_last_warning'])) {
+                flash('err', "Test email to $to was NOT sent via SMTP. " . $GLOBALS['mail_last_warning']);
+            } else {
+                flash($ok ? 'ok' : 'err', $ok ? "Test email sent to $to (locally saved to storage/logs/mail/ if SMTP is blank)." : ('Email failed: ' . ($GLOBALS['mail_last_error'] ?? 'unknown')));
+            }
         }
     } elseif ($act === 'change_password') {
         $cur = (string)($_POST['current_password'] ?? '');
